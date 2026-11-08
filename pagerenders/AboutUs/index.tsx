@@ -14,17 +14,20 @@ const AboutUs = () => {
 
   // 多个视图检测点，提供更精准的动画控制
   const { ref: heroRef, inView: heroInView } = useInView({
-    threshold: 0.2,
+    threshold: 0.05,
+    rootMargin: '0px 0px 120px 0px',
     triggerOnce: true,
   });
 
   const { ref: advantagesRef, inView: advantagesInView } = useInView({
-    threshold: 0.1,
+    threshold: 0.02,
+    rootMargin: '0px 0px 280px 0px',
     triggerOnce: true,
   });
 
   const { ref: profileRef, inView: profileInView } = useInView({
-    threshold: 0.1,
+    threshold: 0.02,
+    rootMargin: '0px 0px 280px 0px',
     triggerOnce: true,
   });
 
@@ -153,6 +156,7 @@ const AboutUs = () => {
               title={t('about_us.advantages_title')}
               showDesc={false}
               titleClass="text-center"
+              animateClass="animate__animated animate__fadeInUp"
             />
             <motion.p
               className={styles.sectionSubtitle}
@@ -243,6 +247,7 @@ const AboutUs = () => {
                   showDesc={false}
                   showSperator={false}
                   titleClass="justify-content-start"
+                  animateClass="animate__animated animate__fadeInUp"
                 />
                 {renderDesc()}
 

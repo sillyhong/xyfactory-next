@@ -58,6 +58,22 @@ function Navigator() {
     };
   }, [router.events]);
 
+  useEffect(() => {
+    if (!expanded) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setExpanded(false);
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [expanded]);
+
   const handleWindowClick = useCallback((e: MouseEvent) => {
     if (!productNavShow || !dropdownRef.current) {
       return;
@@ -99,41 +115,39 @@ function Navigator() {
   }, [asPath, locale, router]);
 
   return (
-    <motion.div
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-    >
+    <div>
       <Navbar 
         className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`} 
         variant="dark" 
         expand="xxl"
-        fixed="top"
         expanded={expanded}
       >
         <Container fluid className={styles.navContainer}>
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Navbar.Brand
-              as={Link}
-              href="/home"
-              className={styles.brand}
+          {expanded && (
+            <button
+              type="button"
+              className={styles.mobileBackdrop}
+              aria-label={t('common.close')}
               onClick={closeNavigation}
-            >
-              <div className={styles.logo}>
-                <div className={styles.logoWrapper}>
-                  <Image src={Logo} width={50} height={50} alt='logo' />
-                  <div className={styles.logoGlow}></div>
-                </div>
-                <div className={styles.logoText}>
-                  <div className={styles.companyName}>{t('factory_name')}</div>
-                  <div className={styles.tagline}>{t('nav.tagline')}</div>
-                </div>
+            />
+          )}
+          <Navbar.Brand
+            as={Link}
+            href="/home"
+            className={styles.brand}
+            onClick={closeNavigation}
+          >
+            <div className={styles.logo}>
+              <div className={styles.logoWrapper}>
+                <Image src={Logo} width={50} height={50} alt='logo' />
+                <div className={styles.logoGlow}></div>
               </div>
-            </Navbar.Brand>
-          </motion.div>
+              <div className={styles.logoText}>
+                <div className={styles.companyName}>{t('factory_name')}</div>
+                <div className={styles.tagline}>{t('nav.tagline')}</div>
+              </div>
+            </div>
+          </Navbar.Brand>
 
           <Navbar.Toggle
             label={t('common.toggle_navigation')}
@@ -144,6 +158,16 @@ function Navigator() {
           />
           
           <Navbar.Collapse id="navbarScroll">
+            <button
+              type="button"
+              className={styles.drawerClose}
+              aria-label={t('common.close')}
+              onClick={closeNavigation}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
             <Nav className={`${styles.navLinks} me-auto`}>
               {[
                 { href: '/home', label: t('nav.nav_home'), active: pathname === '/' || pathname === '/home' },
@@ -248,7 +272,7 @@ function Navigator() {
           </Navbar.Collapse>
         </Container>
       </Navbar>
-    </motion.div>
+    </div>
   );
 }
 

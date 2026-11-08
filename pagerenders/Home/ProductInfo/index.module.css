@@ -294,13 +294,17 @@
 }
 
 @media (max-width: 576px) {
+  .sectionHeaderWrapper {
+    margin-bottom: var(--spacing-xl);
+  }
+
   .productsGrid {
     grid-template-columns: 1fr;
-    gap: var(--spacing-lg);
+    gap: var(--spacing-md);
   }
   
   .imageSection {
-    height: 160px;
+    height: 176px;
   }
   
   .sectionDescription {

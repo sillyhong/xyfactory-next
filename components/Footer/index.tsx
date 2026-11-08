@@ -24,7 +24,8 @@ function FooterComp() {
   const { t } = useTranslation('common');
   const router: any = useRouter();
   const { ref, inView } = useInView({
-    threshold: 0.2,
+    threshold: 0.02,
+    rootMargin: '0px 0px 180px 0px',
     triggerOnce: true,
   });
   const [heartParticles, setHeartParticles] = useState<HeartParticle[]>([]);

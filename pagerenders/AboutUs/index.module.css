@@ -470,24 +470,48 @@
 
 @media (max-width: 768px) {
   .heroBanner {
-    height: 50vh;
-    min-height: 350px;
+    height: auto;
+    min-height: min(56svh, 460px);
   }
 
   .heroOverlay {
-    padding: var(--spacing-2xl) var(--spacing-lg);
+    padding: 1.5rem 1rem;
+  }
+
+  .heroContent {
+    gap: 1rem;
+  }
+
+  .heroTitle {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .heroSubtitle {
+    font-size: 1rem;
+    line-height: 1.45;
   }
 
   .heroStats {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-md);
-    padding: var(--spacing-lg);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.65rem 0.4rem;
   }
 
   .statItem {
-    flex-direction: row;
-    justify-content: center;
-    gap: var(--spacing-lg);
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .statNumber {
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
+  }
+
+  .statLabel {
+    font-size: 0.7rem;
+    line-height: 1.2;
+    letter-spacing: 0;
   }
 
   .advantagesGrid {
@@ -514,6 +538,19 @@
     padding: 0 var(--spacing-md);
   }
 
+  .sectionHeaderWrapper {
+    margin-top: 0;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .contentSection {
+    padding: var(--spacing-2xl) 0 1rem;
+  }
+
+  .profileContent {
+    gap: var(--spacing-xl);
+  }
+
   .companyDescription p:first-letter {
     font-size: 3.5em;
   }
@@ -525,8 +562,8 @@
 
 @media (max-width: 576px) {
   .heroBanner {
-    height: 45vh;
-    min-height: 300px;
+    min-height: 340px;
+    min-height: min(58svh, 420px);
   }
 
   .heroOverlay {
@@ -555,12 +592,16 @@
   }
 
   .heroStats {
-    padding: var(--spacing-md);
+    padding: 0.55rem 0.25rem;
   }
 
   .statItem {
     flex-direction: column;
-    gap: var(--spacing-sm);
+    gap: 0.3rem;
+  }
+
+  .statLabel {
+    font-size: 0.7rem;
   }
 
   .featureIcon {

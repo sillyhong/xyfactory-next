@@ -34,8 +34,9 @@ function CarouselComp({ carouselList, desc, variant = 'hero', initialIndex = 0, 
   const activeIndex = Math.max(0, Math.min(controlledIndex ?? internalIndex, Math.max(0, carouselList.length - 1)));
   const canAutoPlay = autoPlay && isPlaying && !shouldReduceMotion;
   const { ref, inView } = useInView({
-    threshold: 0.3,
-    triggerOnce: false,
+    threshold: 0.05,
+    rootMargin: '0px 0px 120px 0px',
+    triggerOnce: true,
   });
   const hasMultipleSlides = carouselList.length > 1;
   const shouldShowScrollHint = carouselList.some((item) => item.title || item.desc);
@@ -100,7 +101,7 @@ function CarouselComp({ carouselList, desc, variant = 'hero', initialIndex = 0, 
           interval={null}
           pause={false}
           className={`${styles.modernCarousel} ${variant === 'product' ? styles.productCarousel : ''}`}
-          style={variant === 'product' ? { height: 'auto', minHeight: 0, maxHeight: 'none', aspectRatio: '1 / 1' } : undefined}
+          style={variant === 'product' ? { height: 'auto', minHeight: 0, maxHeight: 'none', aspectRatio: '4 / 3' } : undefined}
         >
           {carouselList.map((item, index) => (
             <Carousel.Item key={`carousel-${index}`} className={styles.carouselItem}>

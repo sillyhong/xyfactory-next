@@ -26,7 +26,8 @@ const Portfolio = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const previewRef = useRef<HTMLDialogElement>(null);
   const { ref, inView } = useInView({
-    threshold: 0.1,
+    threshold: 0.02,
+    rootMargin: '0px 0px 320px 0px',
     triggerOnce: true,
   });
 

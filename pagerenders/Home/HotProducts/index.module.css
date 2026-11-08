@@ -372,6 +372,44 @@
   }
 }
 
+/* Touch screens do not have hover. Keep product actions discoverable without hiding the image. */
+@media (hover: none), (max-width: 768px) {
+  .productCard:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+    border-color: var(--neutral-200);
+  }
+
+  .productCard:hover .imageWrapper {
+    transform: none;
+  }
+
+  .hoverOverlay {
+    top: auto;
+    height: auto;
+    min-height: 72px;
+    padding: var(--spacing-sm);
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.72), transparent);
+    backdrop-filter: none;
+    opacity: 1 !important;
+  }
+
+  .hoverContent {
+    width: 100%;
+    flex-direction: row;
+    gap: var(--spacing-sm);
+  }
+
+  .viewButton,
+  .contactButton {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.8rem;
+  }
+}
+
 @media (max-width: 576px) {
   .productsGrid {
     grid-template-columns: 1fr;

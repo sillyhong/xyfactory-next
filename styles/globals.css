@@ -384,7 +384,7 @@ h6 { font-size: clamp(1rem, 1.5vw, 1.125rem); }
 
 @media (max-width: 768px) {
   .container-modern {
-    padding: 0 var(--spacing-sm);
+    padding: 0 1rem;
   }
   
   .section-padding {
@@ -394,6 +394,24 @@ h6 { font-size: clamp(1rem, 1.5vw, 1.125rem); }
   .btn {
     padding: var(--spacing-sm) var(--spacing-lg);
     font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .container-modern {
+    padding-inline: 0.875rem;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+}
+
+/* Rotating headings are hard to read and can be captured mid-transform on touch screens. */
+@media (max-width: 768px) {
+  body .animate__rotateIn {
+    animation-name: fadeInUp;
+    transform-origin: center;
   }
 }
 

@@ -164,13 +164,13 @@
 
 @media (max-width: 768px) {
   .mainContent {
-    padding-top: 96px;
+    padding-top: 88px;
   }
   
   .backToTop {
     width: 50px;
     height: 50px;
-    bottom: var(--spacing-lg);
+    bottom: calc(var(--spacing-xl) + env(safe-area-inset-bottom));
     right: var(--spacing-lg);
   }
 
@@ -242,4 +242,10 @@
   bottom: 0;
   background: inherit;
   z-index: -1;
+}
+
+@media (max-width: 1399px) {
+  .mainContent {
+    padding-top: 0;
+  }
 }

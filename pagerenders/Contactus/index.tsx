@@ -38,17 +38,20 @@ function Contactus() {
   }, [router.isReady, router.query.product, t]);
 
   const { ref: heroRef, inView: heroInView } = useInView({
-    threshold: 0.2,
+    threshold: 0.05,
+    rootMargin: '0px 0px 120px 0px',
     triggerOnce: true,
   });
 
   const { ref: contactRef, inView: contactInView } = useInView({
-    threshold: 0.2,
+    threshold: 0.02,
+    rootMargin: '0px 0px 280px 0px',
     triggerOnce: true,
   });
 
   const { ref: formRef, inView: formInView } = useInView({
-    threshold: 0.2,
+    threshold: 0.02,
+    rootMargin: '0px 0px 280px 0px',
     triggerOnce: true,
   });
 

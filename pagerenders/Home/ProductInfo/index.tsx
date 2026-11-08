@@ -14,6 +14,7 @@ function ProductInfo() {
   const router = useRouter();
   const { ref, inView } = useInView({
     threshold: 0.1,
+    rootMargin: '0px 0px 320px 0px',
     triggerOnce: true,
   });
 

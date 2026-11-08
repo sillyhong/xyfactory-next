@@ -636,7 +636,7 @@
 @media (max-width: 768px) {
   .heroBanner {
     min-height: auto;
-    padding: 88px 1rem 24px;
+    padding: 24px 1rem 18px;
   }
 
   .heroStats {
@@ -645,7 +645,7 @@
   }
 
   .portfolioMainContent {
-    padding: var(--spacing-xl) 0 12px;
+    padding: var(--spacing-lg) 0 12px;
   }
 
   .statItem {
@@ -667,7 +667,7 @@
   }
 
   .imageSection {
-    height: 220px;
+    height: 230px;
   }
 
   .cardContent {
@@ -705,15 +705,59 @@
 
 @media (max-width: 576px) {
   .heroBanner {
-    padding: 80px 0.5rem 20px;
+    padding: 18px 0.75rem 14px;
   }
 
   .portfolioMainContent {
-    padding: var(--spacing-lg) 0 12px;
+    padding: var(--spacing-md) 0 12px;
   }
 
   .imageSection {
-    height: 200px;
+    height: 210px;
+  }
+
+  .heroTitle {
+    font-size: clamp(2.5rem, 13vw, 3.5rem);
+  }
+
+  .heroTitleContainer {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .heroDescription {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .heroStats {
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 0.75rem;
+  }
+
+  .statItem {
+    min-width: 0;
+    padding: 0.65rem 0.25rem;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 16px rgba(83, 101, 175, 0.07);
+  }
+
+  .statNumber {
+    font-size: 1.65rem;
+  }
+
+  .statLabel {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .cardContent {
+    padding: var(--spacing-lg);
+  }
+
+  .cardTitle {
+    font-size: 1.25rem;
   }
 
   .overlayContent {

@@ -20,7 +20,8 @@ function ProductItemList({ productCateGory, handleProductItemClick }: ProductIte
   const deferredSearchTerm = useDeferredValue(searchTerm)
 
   const { ref: listRef, inView: listInView } = useInView({
-    threshold: 0.1,
+    threshold: 0.02,
+    rootMargin: '0px 0px 240px 0px',
     triggerOnce: true,
   })
 

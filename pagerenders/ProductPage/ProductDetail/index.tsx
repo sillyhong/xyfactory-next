@@ -30,7 +30,8 @@ function ProductDetail({ productCateGory, id }: ProductDetailProps) {
   const producItemDetailShow = Boolean(selectedProductItem)
 
   const { ref, inView } = useInView({
-    threshold: 0.1,
+    threshold: 0.02,
+    rootMargin: '0px 0px 200px 0px',
     triggerOnce: true,
   })
 

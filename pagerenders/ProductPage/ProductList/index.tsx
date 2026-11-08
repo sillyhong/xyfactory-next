@@ -11,7 +11,8 @@ import styles from './index.module.css';
 function ProductList() {
     const { t } = useTranslation('common');
     const { ref, inView } = useInView({
-        threshold: 0.2,
+        threshold: 0.02,
+        rootMargin: '0px 0px 320px 0px',
         triggerOnce: true,
     });
 
