@@ -43,8 +43,13 @@ value=$(openssl rand -hex 16)
 printf '%s' "$value" > "$challenge_file"
 chmod 644 "$challenge_file"
 for domain in xyglassaccessories.com www.xyglassaccessories.com; do
-  got=$(curl -fsS --noproxy '*' --max-time 10 --resolve "$domain:80:127.0.0.1" "http://$domain/.well-known/acme-challenge/${challenge_file##*/}")
-  [[ "$got" == "$value" ]] || { echo 'Challenge path does not return the expected value.' >&2; exit 1; }
+  ready=0
+  for _ in $(seq 1 10); do
+    got=$(curl -fsS --noproxy '*' --max-time 5 --resolve "$domain:80:127.0.0.1" "http://$domain/.well-known/acme-challenge/${challenge_file##*/}" 2>/dev/null || true)
+    if [[ "$got" == "$value" ]]; then ready=1; break; fi
+    sleep 1
+  done
+  (( ready )) || { echo 'Challenge path does not return the expected value.' >&2; exit 1; }
 done
 complete=1
 echo "HTTP challenge route verified; previous configuration saved at $backup"
