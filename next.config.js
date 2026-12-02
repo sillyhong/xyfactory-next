@@ -2,6 +2,8 @@
 const { i18n } = require('./next-i18next.config');
 
 const nextConfig = {
+  experimental: { cpus: 1 },
+  staticPageGenerationTimeout: 300,
   reactStrictMode: true,
   swcMinify: true,
   publicRuntimeConfig: {

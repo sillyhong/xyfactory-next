@@ -1,0 +1,8 @@
+storeDir: .pnpm-store
+cacheDir: .pnpm-cache/pnpm
+verifyDepsBeforeRun: error
+allowBuilds:
+  core-js: false
+  cpu-features: false
+  sharp: true
+  ssh2: false

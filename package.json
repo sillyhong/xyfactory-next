@@ -2,10 +2,10 @@
   "name": "xyfactory-next",
   "version": "0.3.0",
   "private": true,
-  "packageManager": "npm@8.19.2",
+  "packageManager": "pnpm@11.29.0",
   "engines": {
-    "node": "16.18.x",
-    "npm": "8.19.2"
+    "node": "24.23.0",
+    "pnpm": "11.29.0"
   },
   "scripts": {
     "dev": "next dev -p 7000",
